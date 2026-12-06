@@ -82,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
     syncToothUI();
     setDeliveryMode('');
   };
-
   $('sendLabBtn').onclick = async () => {
     const btn = $('sendLabBtn');
     btn.disabled = true;
@@ -128,31 +127,55 @@ document.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('load', () => { if ($('fDoc')) $('fDoc').value = ''; });
 let lastAliceStamp = localStorage.getItem('last_alice_stamp') || '';
 
-async function checkAliceOrders() {
-  if (!sessionStorage.getItem('lab_ok')) return;
+async function loadAliceOrder(manual) {
+  const activePin = typeof LAB_PIN !== 'undefined' ? String(LAB_PIN).trim() : '2012';
+  if (sessionStorage.getItem('zakaz_pin') !== activePin) return;
   try {
-    const res = await fetch(`${GAS_URL}?action=getOrders&pin=${encodeURIComponent(LAB_PIN)}`);
+    if (manual && $('micStatus')) $('micStatus').textContent = '⏳ Проверяю заказы от Алисы...';
+    const res = await fetch(`${GAS_URL}?action=getOrders&pin=${encodeURIComponent(activePin)}`);
     const data = await res.json();
-    if (!data.ok || !Array.isArray(data.orders) || !data.orders.length) return;
-
+    if (!data.ok || !Array.isArray(data.orders) || !data.orders.length) {
+      if (manual && $('micStatus')) $('micStatus').textContent = 'В базе пока нет заказов';
+      return;
+    }
     const latest = data.orders.find(o => o.id === 'Голос Алисы' && o.raw);
-    if (!latest) return;
-
+    if (!latest) {
+      if (manual && $('micStatus')) $('micStatus').textContent = 'Заказов от Алисы пока нет';
+      return;
+    }
     const stamp = `${latest.date}_${latest.raw}`;
-    if (!lastAliceStamp) {
+    if (!manual && !lastAliceStamp) {
       lastAliceStamp = stamp;
       localStorage.setItem('last_alice_stamp', stamp);
       return;
     }
-
-    if (stamp !== lastAliceStamp) {
+    if (manual || stamp !== lastAliceStamp) {
       lastAliceStamp = stamp;
       localStorage.setItem('last_alice_stamp', stamp);
       if ($('rawText')) $('rawText').value = latest.raw;
       if (typeof parseNaryadText === 'function') parseNaryadText(latest.raw);
-      if ($('micStatus')) $('micStatus').textContent = '🎙 Принят заказ от Яндекс Алисы!';
+      if ($('micStatus')) $('micStatus').textContent = `🎙 Загружено от Алисы (${latest.date})`;
     }
-  } catch (e) {}
+  } catch (e) {
+    if (manual && $('micStatus')) $('micStatus').textContent = 'Ошибка связи с базой Алисы';
+  }
 }
 
-setInterval(checkAliceOrders, 5000);
+function mountAliceBtn() {
+  const pb = $('parseBtn');
+  if (pb && !$('aliceFetchBtn')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'aliceFetchBtn';
+    btn.className = 'btn-out';
+    btn.style.marginTop = '6px';
+    btn.textContent = '📥 Загрузить последний заказ от Алисы';
+    btn.onclick = () => loadAliceOrder(true);
+    pb.insertAdjacentElement('afterend', btn);
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAliceBtn);
+else mountAliceBtn();
+
+setInterval(() => loadAliceOrder(false), 5000);
