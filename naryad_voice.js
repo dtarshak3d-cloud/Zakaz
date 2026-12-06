@@ -17,29 +17,29 @@ const WORD_TO_TOOTH = {
 const IMP_LIST = [
   ['medenti[ck][а-я]*|медентик[а-я]*|мидентик[а-я]*|медик[а-я]*|мидик[а-я]*|дентик[а-я]*|дэнтик[а-я]*', 'Medentika'],
   ['straumann|штрауман[а-я]*|страуман[а-я]*|страус[а-я]*|штраус[а-я]*', 'Straumann'],
-  ['osstem|[ао]\\s*ст[еэ]м[а-я]*|[ао]\\s*steam|[ао]\\s*stem|\\bhtm\\b|осстем[а-я]*|астем[а-я]*|остем[а-я]*|асем[а-я]*|осем[а-я]*', 'Osstem'],
+  ['osstem|[ао]\\s*ст[еэи]м[а-я]*|[ао]\\s*steam|[ао]\\s*stem|(?:^|[^а-яёa-z])(?:htm|хтм|эч\\s*тм|аш\\s*тм)(?=$|[^а-яёa-z])|осстем[а-я]*|остим[а-я]*|астем[а-я]*|остем[а-я]*|асем[а-я]*|осем[а-я]*', 'Osstem'],
   ['nobel[а-я]*|нобел[а-я]*|нобель[а-я]*', 'Nobel Biocare'],
   ['astra[\\s-]*tech|астр[а-я]*', 'Astra Tech'],
   ['neodent|неодент[а-я]*|неодэнт[а-я]*', 'Neodent'],
   ['dentium|дентиум[а-я]*|дэнтиум[а-я]*', 'Dentium'],
   ['ankylos|анкилос[а-я]*', 'Ankylos'],
   ['megagen|мегаджен[а-я]*|мегаген[а-я]*', 'MegaGen'],
-  ['any[\\s-]*ridge|any[\\s-]*rich|enich|enige|эни[\\s-]*ридж[а-я]*|эни[\\s-]*рич[а-я]*|ани[\\s-]*ридж[а-я]*|ани[\\s-]*рич[а-я]*|инереч[а-я]*|нереч[а-я]*', 'AnyRidge'],
-  ['alpha[\\s-]*bio|альфа[\\s-]*био', 'Alpha-Bio'],
+  ['any[\\s-]*ridge[а-я]*|any[\\s-]*rich[а-я]*|enich[а-я]*|enige[а-я]*|эн[ие][\\s-]*ридж[а-я]*|эн[ие][\\s-]*рич[а-я]*|ан[ие][\\s-]*ридж[а-я]*|ан[ие][\\s-]*рич[а-я]*|энрич[а-я]*|инереч[а-я]*|нереч[а-я]*', 'AnyRidge'],
+  ['alpha[\\s-]*bio|альфа[\\s-]*био|(?:^|[^а-яёa-z])альф[ауеы](?=$|[^а-яёa-z])|(?:^|[^а-яёa-z])alpha(?=$|[^а-яёa-z])', 'Alpha-Bio'],
   ['\\bmis\\b|\\bмис\\b', 'MIS'],
   ['impro|импро', 'Impro'],
   ['xive|ксайв', 'Xive']
 ];
 
 function normalizeToothWords(str) {
-  let s = str;
+  let s = ' ' + str + ' ';
   const isLowJaw = /(?:нижн[а-я]*\s+(?:челюст|фронт|передн|зуб)|(?:фронт|передн)[а-я]*\s+нижн)/i.test(s);
-  s = s.replace(/(?:(?:нижн[а-я]*|верхн[а-я]*)\s+)?(?:передн[а-я]*\s+шест[а-я]*(?:\s+зуб[а-я]*)?|от\s+клыка\s+до\s+клыка|фронт[а-я]*(?:\s+зуб[а-я]*)?)/gi, isLowJaw ? '43 42 41 31 32 33' : '13 12 11 21 22 23');
-  s = s.replace(/(?:в\s+области\s+)?четв[её]р[а-я]*\s+и\s+сем[её]р[а-я]*/gi, isLowJaw ? '44 47 34 37' : '14 17 24 27');
+  s = s.replace(/(?:(?:шесть|6)\s+)?(?:(?:нижн[а-я]*|верхн[а-я]*)\s+)?(?:фронт[а-я]*|передн[а-я]*)(?:\s+(?:нижн[а-я]*|верхн[а-я]*))?(?:\s+шест[а-я]*)?(?:\s+зуб[а-я]*)?|от\s+клыка\s+до\s+клыка/gi, isLowJaw ? ' 43 42 41 31 32 33 ' : ' 13 12 11 21 22 23 ');
+  s = s.replace(/(?:в\s+области\s+)?четв[её]р[а-я]*\s+и\s+сем[её]р[а-я]*/gi, isLowJaw ? ' 44 47 34 37 ' : ' 14 17 24 27 ');
   for (const [stem, num] of Object.entries(WORD_TO_TOOTH)) {
-    s = s.replace(new RegExp(stem + '[а-яё]*', 'gi'), String(num));
+    s = s.replace(new RegExp('(?<=\\s|^)' + stem + '[а-яё]*(?=\\s|$|[.,])', 'gi'), ' ' + num + ' ');
   }
-  return s;
+  return s.replace(/\s+ноль\s+ноль\b/gi, ':00').replace(/\s+/g, ' ').trim();
 }
 
 function initToothGrid() {
@@ -78,9 +78,8 @@ function setPhotoChannel(ch) {
   });
   if ($('fPhoto') && ch) $('fPhoto').value = `Отправлены в ${ch}`;
 }
-
 function formatSpokenDate(val) {
-  let s = String(val || '').trim();
+  let s = String(val || '').trim().replace(/\s+ноль\s+ноль\b/gi, ':00');
   const months = {'январ':'01','феврал':'02','март':'03','апрел':'04','ма[йяюе]':'05','июн':'06','июл':'07','август':'08','сентябр':'09','октябр':'10','ноябр':'11','декабр':'12'};
   const ords = [
     ['тридцать перв','31'],['тридцат','30'],['двадцать девять|двадцать девят','29'],['двадцать восемь|двадцать восьм','28'],
@@ -146,6 +145,24 @@ function parseNaryadText(raw) {
   else if (idM && idM[1]) { pParts.push(idM[1]); rm(idM[0]); }
   if (pParts.length) $('fPat').value = pParts.join(' ');
 
+  if (/не\s+нужен|сами|привезем|привезём/i.test(low)) {
+    setDeliveryMode('self');
+    rm(/(?:нужен\s+курьер|курьер\s+нужен|курьер|не\s+нужен|сами\s+привез[её]м|сами|привез[её]м|нет)[,\s]*/gi);
+  } else if (/курьер|забрать|адрес|улиц|клиник|готов[ао]\s+(?:к|в|после|до|с)/i.test(low)) {
+    setDeliveryMode('courier');
+    const cParts = [];
+    const rxLoc = /(?:забрать\s+(?:из|с|от|по|на)|по\s+адресу|на\s+адрес|адрес|из\s+клиники|с\s+улицы|улица|ул\.?)\s*[:\-]?\s*([^,.\n]+?)(?=\s+(?:готов|курьер|адрес|нужно|надо|дисколорит|особенн|винтов|цемент|срок|примечан|$)|[,.!\n]|$)/gi;
+    const rxStreetAfter = /([а-яё-]+(?:ская|цкая|ной|ный|вая|вый|кий|ова|ева|ина|ына)\s+\d+[а-яё0-9\/-]*)(?=\s+(?:нужен\s+курьер|курьер|адрес|готов|$)|[,.!\n]|$)/gi;
+    const rxTime = /готов[ао]\s+(?:будет\s+)?((?:к|в|после|до|с)\s+[^,.\n]+?)(?=\s+(?:работ|можно|забрать|курьер|адрес|нужно|надо|дисколорит|особенн|винтов|цемент|примечан|$)|[,.!\n]|$)/gi;
+    const mLoc = [...noteRest.matchAll(rxLoc)]; mLoc.forEach(m => rm(m[0]));
+    if (mLoc.length && mLoc[mLoc.length - 1][1].trim().length > 2) cParts.push(cap(mLoc[mLoc.length - 1][1]));
+    const mStr = [...noteRest.matchAll(rxStreetAfter)]; mStr.forEach(m => rm(m[0]));
+    if (!cParts.length && mStr.length) cParts.push(cap(mStr[mStr.length - 1][1]));
+    const mTime = [...noteRest.matchAll(rxTime)]; mTime.forEach(m => rm(m[0]));
+    if (mTime.length && mTime[mTime.length - 1][1].trim().length > 2) cParts.push('готово ' + mTime[mTime.length - 1][1].trim());
+    if (cParts.length) $('fAddr').value = [...new Set(cParts)].join(', ');
+    rm(/(?:нужен\s+курьер|курьер\s+нужен|курьер|адрес)[,\s]*/gi);
+  }
   const toothSeqRx = /(?:зуб[а-я]*\s+)?((?:\d{2}(?:[\s,.-]+(?:и\s+)?\d{2})+|\b(?:1[1-8]|2[1-8]|3[1-8]|4[1-8])\b))/gi;
   for (const m of noteRest.matchAll(toothSeqRx)) {
     const nums = m[1].match(/\d{2}/g) || [];
@@ -154,9 +171,10 @@ function parseNaryadText(raw) {
     if (ok) rm(m[0]);
   }
   syncToothUI();
-  const zoneRx = /((?:\d{2}(?:[\s,.-]+(?:и\s+)?\d{2})*))\s*(?:зуб[а-я]*\s+|единиц[а-я]*\s+)?(?:тоже\s+|это\s+)?(?:(?:другим\s+|отдельным\s+)?(мост[а-я]*|мостик[а-я]*)\s+)?(корон[а-я]*\s+на\s+имплант[а-я]*|корон[а-я]*|промежут[а-я]*(?:\s+част[а-я]*)?|винир[а-я]*|вклад[а-я]*|абатмент[а-я]*|мост[а-я]*|мостик[а-я]*|диоксид[а-я]*(?:\s+циркон[а-я]*)?(?:\s+с\s+нанес[а-я]*)?|циркон[а-я]*|церковн[а-я]*|металлокерам[а-я]*|\bмк\b|\bmk\b|цельнолит[а-я]*|\bкхс\b|\bлит[а-я]*\b|емакс[а-я]*|имакс[а-я]*)(?:\s+(одиночк[а-я]*|мост[а-я]*|мостик[а-я]*|металлокерам[а-я]*|\bмк\b|\bmk\b|цельнолит[а-я]*|\bкхс\b|циркон[а-я]*|диоксид[а-я]*))?/gi;
+
+  const zoneRx = /((?:\d{2}(?:[\s,.-]+(?:и\s+)?\d{2})*))\s*(?:зуб[а-я]*\s+|единиц[а-я]*\s+)?(?:тоже\s+|это\s+)?(?:(?:другим\s+|отдельным\s+)?(мост[а-я]*|мостик[а-я]*)\s+)?(корон[а-я]*\s+на\s+имплант[а-я]*|корон[а-я]*|промежут[а-я]*(?:\s+част[а-я]*)?|винир[а-я]*|вклад[а-я]*|абатмент[а-я]*|мост[а-я]*|мостик[а-я]*|диоксид[а-я]*(?:\s+циркон[а-я]*)?(?:\s+с\s+нанес[а-я]*)?|циркон[а-я]*|церковн[а-я]*|металлокерам[а-я]*|\bмк\b|\bmk\b|цельнолит[а-я]*|\bкхс\b|\bлит[а-я]*\b|емакс[а-я]*|имакс[а-я]*)(?:\s+(?:из\s+)?(?:одиночк[а-я]*|мост[а-я]*|мостик[а-я]*|металлокерам[а-я]*|\bмк\b|\bmk\b|цельнолит[а-я]*|\bкхс\b|циркон[а-я]*|диоксид[а-я]*(?:\s+циркон[а-я]*)?(?:\s+с\s+нанес[а-я]*)?))?/gi;
   const zoneMap = new Map();
-  for (const m of low.matchAll(zoneRx)) {
+  for (const m of txt.toLowerCase().matchAll(zoneRx)) {
     const nums = (m[1].match(/\d{2}/g) || []).map(Number).filter(n => VALID_TEETH.has(n));
     if (nums.length) {
       const fullSeg = m[0].toLowerCase();
@@ -175,6 +193,7 @@ function parseNaryadText(raw) {
       const lbl = baseLbl + suffix;
       if (!zoneMap.has(lbl)) zoneMap.set(lbl, new Set());
       nums.forEach(n => zoneMap.get(lbl).add(n));
+      rm(new RegExp(m[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'));
     }
   }
   const zonedTypes = [...zoneMap.entries()].map(([lbl, set]) => `${lbl} (${ALL_TEETH.filter(t => set.has(t)).join(', ')})`);
@@ -199,20 +218,18 @@ function parseNaryadText(raw) {
     const rx = new RegExp('(?:' + numRx + '\\s+(?:[а-яё-]+\\s+){0,2})?(?:' + pat + ')', 'i');
     if (rx.test(low)) { low.replace(rx, (m, q) => { foundTypes.push(fmt(toN(q))); return ''; }); rm(new RegExp(rx.source, 'gi')); }
   }
-  if (!zonedTypes.length && !foundTypes.length && selectedTeeth.size) {
-    foundTypes.push(`Коронки (${getSelectedTeethStr()})`);
-  }
+  if (!zonedTypes.length && !foundTypes.length && selectedTeeth.size) foundTypes.push(`Коронки (${getSelectedTeethStr()})`);
   if (zonedTypes.length) $('fType').value = zonedTypes.join('\n');
   else if (foundTypes.length) $('fType').value = [...new Set(foundTypes)].join(', ');
 
-  const mats = [['акрил[а-я]*','Акрил'],['3[\\s-]*[дd][\\s-]*печат|фотополимер[а-я]*','3D-печать (фотополимер)'],['пмма|pmma|пластмасс|времен|времянк','Пластмасса / PMMA'],['дисиликат|e[.\\s-]*max|емакс|имакс|и\\s+макс','Дисиликат лития (E.max)'],['рефрактор[а-я]*','Полевошпатная керамика (рефрактор)'],['металлокерам|(?:^|[^а-яёa-z])(?:мк|mk)(?=$|[^а-яёa-z])','Металлокерамика'],['диоксид\\s+циркония|циркон|церковн',/нанес/i.test(low)?'Диоксид циркония (с нанесением)':'Диоксид циркония'],['титан','Титан'],['цельнолит|кхс|(?:^|[^а-яё])лит(?:ая|ые|ых|ым|ую|ой|ое|ух[аи]?)(?=$|[^а-яё])','КХС (цельнолитая)']];
+  const mats = [['акрил[а-я]*','Акрил'],['3[\\s-]*[дd][\\s-]*печат|фотополимер[а-я]*','3D-печать (фотополимер)'],['пмма|pmma|пластмасс|времен|времянк','Пластмасса / PMMA'],['дисиликат|e[.\\s-]*max|емакс|имакс|и\\s+макс','Дисиликат лития (E.max)'],['рефрактор[а-я]*','Полевошпатная керамика (рефрактор)'],['металлокерам|(?:^|[^а-яёa-z])(?:мк|mk)(?=$|[^а-яёa-z])','Металлокерамика'],['(?:из\\s+)?диоксид[а-я]*\\s+циркони[а-я]*|(?:из\\s+)?циркон[а-я]*|церковн[а-я]*',/нанес/i.test(low)?'Диоксид циркония (с нанесением)':'Диоксид циркония'],['титан','Титан'],['цельнолит|кхс|(?:^|[^а-яё])лит(?:ая|ые|ых|ым|ую|ой|ое|ух[аи]?)(?=$|[^а-яё])','КХС (цельнолитая)']];
   let foundMats = [];
-  for (const [k, v] of mats) { const mRx = new RegExp('(?:материал\\s+|из\\s+)?' + k + '[а-я]*', 'gi'); if (mRx.test(low)) { foundMats.push(v); rm(mRx); } }
+  for (const [k, v] of mats) { const mRx = new RegExp('(?:материал\\s+|из\\s+)?' + k + '(?:\\s+с\\s+нанес[а-я]*)?', 'gi'); if (mRx.test(low)) { foundMats.push(v); rm(mRx); } }
   if (foundMats.length) $('fMat').value = [...new Set(foundMats)].join(', ');
 
   let foundImp = [];
   for (const [pat, name] of IMP_LIST) {
-    const rx = new RegExp('(?:на\\s+|систем[а-я]*\\s+)?(?:' + pat + ')(?:\\s+систем[а-я]*|\\s+имплантат[а-я]*)?', 'gi');
+    const rx = new RegExp('(?:на\\s+|систем[а-я]*\\s+(?:имплантат[а-я]*\\s+|имплант[а-я]*\\s+)?)?(?:' + pat + ')(?:\\s+систем[а-я]*|\\s+имплант[а-я]*)?', 'gi');
     if (rx.test(low)) { foundImp.push(name); rm(rx); }
   }
   const hasMu = /мультиюнит|мульти[\s-]*юнит|мульт[а-я]*|мультях[а-я]*|\bмю\b|\bмуа\b/i.test(low);
@@ -226,22 +243,6 @@ function parseNaryadText(raw) {
   else if (caM && caM[1]) { const dig = numC[caM[1]] || caM[1]; $('fCol').value = 'A' + dig + (/([\.,]5|\s+с\s+половиной)/.test(caM[0]) ? '.5' : ''); rm(caM[0]); }
   else if (cM && cM[1]) { let v = cM[1].toUpperCase().replace(/\s+с\s+половиной/i, '.5').replace(',', '.').replace(/ОДИН|ДВА|ТРИ|ЧЕТЫРЕ/gi, m => numC[m.toLowerCase()]).replace(/\s+/g,''); $('fCol').value = v.replace('А','A').replace('Б','B').replace('С','C').replace('Д','D'); rm(cM[0]); }
 
-  if (/не\s+нужен|сами|привезем|привезём/i.test(low)) {
-    setDeliveryMode('self');
-    rm(/(?:нужен\s+курьер|курьер\s+нужен|курьер|не\s+нужен|нет)[,\s]*/gi);
-  } else if (/курьер|забрать|адрес|улиц|клиник|готов[ао]\s+(?:к|в|после|до|с)/i.test(low)) {
-    setDeliveryMode('courier');
-    const cParts = [];
-    const rxLoc = /(?:забрать\s+(?:из|с|от|по|на)|по\s+адресу|адрес|из\s+клиники|с\s+улицы|улица|ул\.?)\s*[:\-]?\s*([^,.\n]+?)(?=\s+(?:готов|курьер|нужно|надо|дисколорит|особенн|винтов|цемент|срок|примечан|$)|[,.!\n]|$)/gi;
-    const rxTime = /готов[ао]\s+(?:будет\s+)?((?:к|в|после|до|с)\s+[^,.\n]+?)(?=\s+(?:работ|можно|забрать|курьер|адрес|нужно|надо|дисколорит|особенн|винтов|цемент|примечан|$)|[,.!\n]|$)/gi;
-    const mLoc = [...noteRest.matchAll(rxLoc)]; mLoc.forEach(m => rm(m[0]));
-    if (mLoc.length && mLoc[mLoc.length - 1][1].trim().length > 2) cParts.push(mLoc[mLoc.length - 1][1].trim());
-    const mTime = [...noteRest.matchAll(rxTime)]; mTime.forEach(m => rm(m[0]));
-    if (mTime.length && mTime[mTime.length - 1][1].trim().length > 2) cParts.push('готово ' + mTime[mTime.length - 1][1].trim());
-    if (cParts.length) $('fAddr').value = [...new Set(cParts)].join(', ');
-    rm(/(?:нужен\s+курьер|курьер\s+нужен|курьер)[,\s]*/gi);
-  }
-
   const phRx = /(?:(?:фото\s*протокол[а-я]*|фотографи[а-я]*|фотк[а-я]*|фото[а-я]*|сним[а-я]*|отправил[а-я]*|скинул[а-я]*|выслал[а-я]*|в|на)\s+){0,4}(телеграм[а-я]*|телег[а-я]*|telegram|тг|макс[а-я]*|max|ватсап[а-я]*|вотсап[а-я]*|whatsapp|почт[а-я]*)/gi;
   const phAll = [...noteRest.matchAll(phRx)];
   if (phAll.length) {
@@ -250,7 +251,7 @@ function parseNaryadText(raw) {
     setPhotoChannel(ch); phAll.forEach(m => rm(m[0]));
   }
 
-  $('fNote').value = noteRest.replace(/\b(?:зуб[а-я]*|пациент|тип\s+конструкции|материал|цвет|система\s+имплантатов|с\s+нанесением|неизвестно|нет)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+  $('fNote').value = noteRest.replace(/\b(?:зуб[а-я]*|пациент[а-я]*|тип\s+конструкции|материал[а-я]*|цвет[а-я]*|систем[а-я]*|имплантат[а-я]*|имплант[а-я]*|с\s+нанесением|отправил[а-я]*|тоже|это|из|неизвестно|нет)\b/gi, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function initNaryadSpeech() {
