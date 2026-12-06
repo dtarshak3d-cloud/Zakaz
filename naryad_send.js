@@ -4,14 +4,8 @@ let deliveryMode = '';
 function setDeliveryMode(mode) {
   deliveryMode = mode;
   const cBtn = $('delivCourierBtn'), sBtn = $('delivSelfBtn');
-  if (cBtn) {
-    cBtn.className = mode === 'courier' ? 'btn-green' : 'btn-out';
-    cBtn.style.margin = '0';
-  }
-  if (sBtn) {
-    sBtn.className = mode === 'self' ? 'btn-dark' : 'btn-out';
-    sBtn.style.margin = '0';
-  }
+  if (cBtn) { cBtn.className = mode === 'courier' ? 'btn-green' : 'btn-out'; cBtn.style.margin = '0'; }
+  if (sBtn) { sBtn.className = mode === 'self' ? 'btn-dark' : 'btn-out'; sBtn.style.margin = '0'; }
   if ($('fAddr')) $('fAddr').style.display = mode === 'courier' ? 'block' : 'none';
 }
 
@@ -61,30 +55,19 @@ function printNaryadA4() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initPin();
-  initToothGrid();
-  initNaryadSpeech();
-  setDeliveryMode('');
-
+  initPin(); initToothGrid(); initNaryadSpeech(); setDeliveryMode('');
   $('delivCourierBtn').onclick = () => setDeliveryMode('courier');
   $('delivSelfBtn').onclick = () => setDeliveryMode('self');
   $('parseBtn').onclick = () => parseNaryadText($('rawText').value);
   $('printNaryadBtn').onclick = printNaryadA4;
-
-  document.querySelectorAll('#photoBtns button').forEach(b => {
-    b.onclick = () => setPhotoChannel(b.dataset.ph);
-  });
-
+  document.querySelectorAll('#photoBtns button').forEach(b => { b.onclick = () => setPhotoChannel(b.dataset.ph); });
   $('clearAllBtn').onclick = () => {
     ['rawText','fDoc','fPat','fType','fMat','fCol','fImp','fDate','fNote','fPhoto','fAddr'].forEach(id => { if ($(id)) $(id).value = ''; });
     document.querySelectorAll('#photoBtns button').forEach(b => { b.className = 'btn-out'; });
-    selectedTeeth.clear();
-    syncToothUI();
-    setDeliveryMode('');
+    selectedTeeth.clear(); syncToothUI(); setDeliveryMode('');
   };
   $('sendLabBtn').onclick = async () => {
-    const btn = $('sendLabBtn');
-    btn.disabled = true;
+    const btn = $('sendLabBtn'); btn.disabled = true;
     const num = Number(localStorage.getItem('naryad_num') || '1');
     const pinVal = sessionStorage.getItem('zakaz_pin') || (typeof LAB_PIN !== 'undefined' ? String(LAB_PIN).trim() : '2012');
     const teeth = typeof getSelectedTeethStr === 'function' ? getSelectedTeethStr() : '';
@@ -107,15 +90,13 @@ document.addEventListener('DOMContentLoaded', () => {
       $('statusMsg').textContent = `✓ Заказ-наряд № ${num} отправлен на Dt.Arshak@yandex.ru!`;
     } catch (e) {
       $('statusMsg').textContent = 'Ошибка: ' + e.message;
-    } finally {
-      btn.disabled = false;
-    }
+    } finally { btn.disabled = false; }
   };
 });
 
 window.addEventListener('load', () => { if ($('fDoc')) $('fDoc').value = ''; });
 const ALICE_URL = 'https://' + 'functions.yandexcloud' + '.net/d4eb5r46s6gvbbfsq8na';
-let lastAliceStamp = localStorage.getItem('last_alice_stamp') || '';
+let lastAliceStamp = localStorage.getItem('last_alice_stamp') || 'init';
 
 async function loadAliceOrder(manual) {
   const activePin = typeof LAB_PIN !== 'undefined' ? String(LAB_PIN).trim() : '2012';
@@ -129,12 +110,8 @@ async function loadAliceOrder(manual) {
       if (manual && $('micStatus')) $('micStatus').textContent = 'Заказов от Алисы пока нет — продиктуйте колонке';
       return;
     }
+    if (!manual && latest.kind !== 'naryad') return;
     const stamp = `${latest.date}_${latest.raw}`;
-    if (!manual && !lastAliceStamp) {
-      lastAliceStamp = stamp;
-      localStorage.setItem('last_alice_stamp', stamp);
-      return;
-    }
     if (manual || stamp !== lastAliceStamp) {
       lastAliceStamp = stamp;
       localStorage.setItem('last_alice_stamp', stamp);
@@ -151,10 +128,7 @@ function mountAliceBtn() {
   const pb = $('parseBtn');
   if (pb && !$('aliceFetchBtn')) {
     const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'aliceFetchBtn';
-    btn.className = 'btn-out';
-    btn.style.marginTop = '6px';
+    btn.type = 'button'; btn.id = 'aliceFetchBtn'; btn.className = 'btn-out'; btn.style.marginTop = '6px';
     btn.textContent = '📥 Загрузить последний заказ от Алисы';
     btn.onclick = () => loadAliceOrder(true);
     pb.insertAdjacentElement('afterend', btn);
