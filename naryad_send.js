@@ -96,22 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
     $('statusMsg').textContent = 'Отправляем на Dt.Arshak@yandex.ru...';
     try {
       const q = new URLSearchParams({
-        action: 'sendEmail',
-        pin: pinVal,
-        doc: $('fDoc').value.trim(),
-        doctor: $('fDoc').value.trim(),
-        id: `№${num} — ${$('fPat').value.trim() || 'без имени'}`,
-        type: $('fType').value.trim(),
-        mat: $('fMat').value.trim(),
-        material: $('fMat').value.trim(),
-        color: $('fCol').value.trim(),
-        implant: $('fImp').value.trim(),
-        delivery: delVal,
-        courier: delVal,
-        note: noteFull,
-        photo: $('fPhoto').value.trim(),
-        raw: $('rawText').value.trim(),
-        rawText: $('rawText').value.trim()
+        action: 'sendEmail', pin: pinVal, doc: $('fDoc').value.trim(), doctor: $('fDoc').value.trim(),
+        id: `№${num} — ${$('fPat').value.trim() || 'без имени'}`, type: $('fType').value.trim(),
+        mat: $('fMat').value.trim(), material: $('fMat').value.trim(), color: $('fCol').value.trim(),
+        implant: $('fImp').value.trim(), delivery: delVal, courier: delVal, note: noteFull,
+        photo: $('fPhoto').value.trim(), raw: $('rawText').value.trim(), rawText: $('rawText').value.trim()
       });
       await fetch(GAS_URL + '?' + q.toString(), { mode: 'no-cors' });
       localStorage.setItem('naryad_num', String(num + 1));
@@ -125,6 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('load', () => { if ($('fDoc')) $('fDoc').value = ''; });
+const ALICE_URL = 'https://' + 'functions.yandexcloud' + '.net/d4eb5r46s6gvbbfsq8na';
 let lastAliceStamp = localStorage.getItem('last_alice_stamp') || '';
 
 async function loadAliceOrder(manual) {
@@ -132,15 +122,11 @@ async function loadAliceOrder(manual) {
   if (sessionStorage.getItem('zakaz_pin') !== activePin) return;
   try {
     if (manual && $('micStatus')) $('micStatus').textContent = '⏳ Проверяю заказы от Алисы...';
-    const res = await fetch(`${GAS_URL}?action=getOrders&pin=${encodeURIComponent(activePin)}`);
+    const res = await fetch(`${ALICE_URL}?action=last`);
     const data = await res.json();
-    if (!data.ok || !Array.isArray(data.orders) || !data.orders.length) {
-      if (manual && $('micStatus')) $('micStatus').textContent = 'В базе пока нет заказов';
-      return;
-    }
-    const latest = data.orders.find(o => o.id === 'Голос Алисы' && o.raw);
-    if (!latest) {
-      if (manual && $('micStatus')) $('micStatus').textContent = 'Заказов от Алисы пока нет';
+    const latest = data && data.order;
+    if (!latest || !latest.raw) {
+      if (manual && $('micStatus')) $('micStatus').textContent = 'Заказов от Алисы пока нет — продиктуйте колонке';
       return;
     }
     const stamp = `${latest.date}_${latest.raw}`;
@@ -157,7 +143,7 @@ async function loadAliceOrder(manual) {
       if ($('micStatus')) $('micStatus').textContent = `🎙 Загружено от Алисы (${latest.date})`;
     }
   } catch (e) {
-    if (manual && $('micStatus')) $('micStatus').textContent = 'Ошибка связи с базой Алисы';
+    if (manual && $('micStatus')) $('micStatus').textContent = 'Ошибка связи с Yandex Cloud';
   }
 }
 
@@ -177,5 +163,4 @@ function mountAliceBtn() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAliceBtn);
 else mountAliceBtn();
-
 setInterval(() => loadAliceOrder(false), 5000);
