@@ -1,330 +1,115 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-   <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dt. Arshak Petrosyan WORKSHOP — Голосовой заказ-наряд</title>
-  <meta name="description" content="Оформление заказ-наряда голосом за 15 секунд • Зуботехническая лаборатория Dt. Arshak Petrosyan WORKSHOP">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Dt. Arshak Petrosyan WORKSHOP">
-  <meta property="og:title" content="Голосовой заказ-наряд • WORKSHOP">
-  <meta property="og:description" content="Надиктуйте заказ голосом за 15 секунд: конструкция, материал, цвет, имплантаты и вызов курьера.">
-  <meta property="og:url" content="https://dtarshak3d-cloud.github.io/Zakaz/">
-  <meta property="og:image" content="https://dtarshak3d-cloud.github.io/Zakaz/preview.png">
-   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="preview.png">
+  <link rel="stylesheet" href="style.css?v=12">
   <style>
-         @font-face { font-family: 'Impact'; src: url('impact.ttf') format('truetype'); }
-    * { box-sizing: border-box; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
-    body { margin: 0; padding: 14px 14px 175px; background: #FAF7F0; color: #141414; min-height: 100vh; display: flex; justify-content: center; }
-    .app { width: 100%; max-width: 480px; background: #FFFFFF; border: 1.5px solid #141414; border-radius: 6px; padding: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
-    .brand { border-bottom: 1.5px solid #141414; padding-bottom: 10px; margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; }
-    .brand-title { width: 100%; display: block; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 8px; color: #111; text-align: center; }
-    .brand-name { font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.3px; color: #111; line-height: 1.1; }
-    .brand-logo { font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 24px; font-weight: 400; letter-spacing: 0.5px; color: #111; line-height: 1; text-transform: uppercase; }
-    .brand-phones { text-align: right; font-size: 11px; line-height: 1.4; font-weight: 600; color: #222; }
-    .card { background: #FAF7F0; border: 1px solid #BDB8AC; padding: 13px 13px 13px 19px; margin-bottom: 12px; position: relative; }
-    .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #7FB069; }
-    .card.blue::before { background: #5C95D6; }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .clear-btn { background: none; border: none; color: #555; text-decoration: underline; cursor: pointer; font-size: 12px; padding: 0; }
-    textarea, input { width: 100%; background: #FFFFFF; border: 1px solid #9E998E; border-radius: 3px; color: #111; padding: 9px 11px; font-size: 14px; outline: none; }
-    textarea:focus, input:focus { border-color: #141414; }
-    textarea { min-height: 64px; resize: vertical; }
-    .ai-btn { width: 100%; padding: 8px; border: 1px solid #141414; border-radius: 3px; background: #FFFFFF; color: #141414; font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 7px; text-transform: uppercase; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .field { margin-bottom: 9px; }
-    label { display: block; font-size: 10.5px; color: #4A4740; margin-bottom: 3px; font-weight: 700; text-transform: uppercase; }
-    .delivery-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
-    .del-btn { padding: 8px; border-radius: 3px; border: 1px solid #9E998E; background: #FFFFFF; color: #222; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .del-btn.active { background: #141414; color: #FAF7F0; border-color: #141414; }
-    .submit-btn { width: 100%; padding: 13px; border: 1.5px solid #141414; border-radius: 4px; background: #2E7D32; color: #FFFFFF; font-size: 14px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer; margin-top: 4px; }
-    .submit-btn:disabled { opacity: 0.6; }
-    .send-status { text-align: center; font-size: 12.5px; font-weight: 700; margin-top: 8px; color: #2B5B1E; }
-    .mic-dock { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(250,247,240,0.96); backdrop-filter: blur(8px); border-top: 1px solid #BDB8AC; padding: 10px 16px 12px; display: flex; flex-direction: column; align-items: center; z-index: 99; }
-    .mic-btn { width: 130px; height: 130px; border-radius: 50%; border: 2.5px solid #141414; background: #141414; color: #FAF7F0; font-size: 50px; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.22); transition: 0.2s; }
-    .mic-btn.rec { background: #D93838; border-color: #D93838; transform: scale(1.05); }
-    .mic-status { font-size: 12px; color: #333; margin-top: 6px; font-weight: 600; text-align: center; }
-     .pin-lock { position: fixed; inset: 0; background: #FAF7F0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .pin-box { width: 100%; max-width: 340px; background: #FFFFFF; border: 1.5px solid #141414; border-radius: 6px; padding: 22px 18px; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
+    .brand-title{width:100%;display:block;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;color:#111;text-align:center}
+    .t-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin:4px 0 8px}
+    .t-btn{padding:5px 0;font-size:10px;font-weight:700;border:1px solid #9E998E;background:#fff;color:#141414;border-radius:2px;cursor:pointer;text-align:center}
+    .t-btn.sel{background:#141414;color:#FAF7F0;border-color:#141414}
+    .t-top{margin-bottom:4px}
   </style>
 </head>
-<body oncontextmenu="return false">
+<body>
   <div class="pin-lock" id="pinLock">
     <div class="pin-box">
-      <div style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 11.5px; letter-spacing: 0.3px; color: #111; line-height: 1.1;">Dt. Arshak Petrosyan</div>
-      <div style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 31px; letter-spacing: 0.8px; color: #111; line-height: 1; text-transform: uppercase; margin-bottom: 12px;">WORKSHOP</div>
-      <div style="font-size:12px; color:#4A4740; font-weight:700; text-transform:uppercase; margin-bottom:10px;">Введите код доступа к лаборатории</div>
-      <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="PIN-код" style="text-align:center; font-size:18px; letter-spacing:4px; margin-bottom:10px;">
-      <button type="button" class="submit-btn" id="pinBtn">Войти ➔</button>
-      <div id="pinErr" style="color:#D93838; font-size:12px; font-weight:700; margin-top:8px;"></div>
+      <div class="brand-name">Dt. Arshak Petrosyan</div>
+      <div class="brand-logo" style="font-size:30px;margin-bottom:10px">WORKSHOP</div>
+      <div class="lbl">Введите код доступа к лаборатории</div>
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="PIN">
+      <button type="button" class="btn-green" id="pinBtn">Войти ➔</button>
+      <div id="pinErr" class="err"></div>
     </div>
   </div>
-  <div class="app">
-     <div class="brand-title">Голосовой заказ-наряд</div>
-  <div class="brand">
-    <div>
-      <div class="brand-name">Dt. Arshak Petrosyan</div>
-      <div class="brand-logo">WORKSHOP</div>
-    </div>
+
+  <div class="app no-print">
+    <div class="brand" style="flex-wrap:wrap">
+      <div class="brand-title">Голосовой заказ-наряд</div>
+      <div><div class="brand-name">Dt. Arshak Petrosyan</div><div class="brand-logo">WORKSHOP</div></div>
       <div class="brand-phones">+7 919 544-48-88<br>+7 917 648-50-01</div>
     </div>
+
     <div class="card">
-      <div class="card-head"><span>1. Голосовая диктовка</span><button type="button" class="clear-btn" id="clearBtn">Очистить всё</button></div>
-         <textarea id="rawText" placeholder="Назовите врача/клинику, пациента, вид работы, материал, цвет, кло-во ед. опор и промежутков, супраструктуры, фотопротокол и доставку..."></textarea>
-      <button type="button" class="ai-btn" id="aiParseBtn">Разобрать текст по полям</button>
+      <div class="card-head"><span>1. Голосовая диктовка</span><button type="button" class="link-btn" id="clearAllBtn">Очистить всё</button></div>
+      <textarea id="rawText" placeholder="Диктуйте: врач, пациент, какие зубы, конструкция, материал, цвет, дата/время сдачи/примерки, куда отправили фото, нужен ли курьер..."></textarea>
+      <button type="button" class="btn-out" id="parseBtn">Разобрать текст по полям</button>
     </div>
+
     <div class="card blue">
-      <div class="card-head"><span>2. Параметры заказа</span></div>
-      <div class="field"><label>Врач / Клиника</label><input type="text" id="pDoc" placeholder="Например: Врач Петросян / Клиника Дент"></div>
-      <div class="field"><label>ID пациента</label><input type="text" id="pId" placeholder="Например: 4512 или Смирнов"></div>
+      <div class="card-head"><span>2. Параметры заказа</span><button type="button" class="link-btn" id="printNaryadBtn">🖨 Печать наряда</button></div>
+
       <div class="grid">
-                    <div class="field"><label>Тип конструкции</label><input type="text" id="pType" placeholder="Коронка, винир, all-on-4..."></div>
-        <div class="field"><label>Материал</label><input type="text" id="pMat" placeholder="Цирконий, E.max..."></div>
+        <div class="field"><label>Врач / Клиника</label><input id="fDoc" placeholder="ФИО врача или клиника"></div>
+        <div class="field"><label>Пациент / ID</label><input id="fPat" placeholder="Фамилия, имя или ID"></div>
       </div>
-         <div class="grid">
-      <div class="field"><label>Цвет</label><input type="text" id="pCol" placeholder="Например: A2, BL1"></div>
-      <div class="field"><label>Система имплантатов</label><input type="text" id="pImp" placeholder="Medentika, OSSTEM, MU..."></div>
-    </div>
-     <div class="field"><label>Примечание</label><textarea id="pNote" rows="2" placeholder="Укажите: СРОКИ СДАЧИ и детали: одиночками или мостом, дисколориты, балка,..."></textarea></div>
-          <div class="field">
-      <label>Фотопротокол / Файлы</label>
-      <input type="text" id="pPhoto" placeholder="Куда отправили фото (если есть)">
-      <div class="delivery-btns" style="margin-top:6px; grid-template-columns: 1fr 1fr 1fr;">
-        <button type="button" class="del-btn" onclick="document.getElementById('pPhoto').value='Отправил в Telegram'">Telegram</button>
-        <button type="button" class="del-btn" onclick="document.getElementById('pPhoto').value='Отправил в MAX'">MAX</button>
-        <button type="button" class="del-btn" onclick="document.getElementById('pPhoto').value='Отправил в WhatsApp'">WhatsApp</button>
+
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label>Зубная формула (нажмите или надиктуйте)</label>
+          <span id="teethLabel" style="font-size:11px;font-weight:700;color:#2B5B1E"></span>
+        </div>
+        <div class="t-grid" id="toothGrid"></div>
       </div>
-    </div>
-    <label>Доставка</label>
-    <div class="delivery-btns"><button type="button" class="del-btn active" id="btnCourier">Нужен курьер</button><button type="button" class="del-btn" id="btnSelf">Сами привезём</button></div>
-    <div class="field" id="courierBox"><label>Курьер: адрес и время</label><input type="text" id="pCour" placeholder="Откуда и во сколько забрать"></div>
-      <button type="button" class="submit-btn" id="sendBtn">Отправить Аршаку в лабораторию ➔</button>
-      <div class="send-status" id="sendStatus"></div>
+
+      <div class="grid">
+        <div class="field"><label>Тип конструкции (по зонам)</label><textarea id="fType" rows="2" placeholder="Коронки, мосты, имплантаты..."></textarea></div>
+        <div class="field"><label>Материал</label><input id="fMat" placeholder="ZrO2, E-max, МК, КХС..."></div>
+      </div>
+
+      <div class="grid">
+        <div class="field"><label>Цвет</label><input id="fCol" placeholder="A2, BL1"></div>
+        <div class="field"><label>Система имплантатов</label><input id="fImp" placeholder="Osstem, Straumann, Nobel..."></div>
+      </div>
+
+      <div class="field"><label>Дата/время &nbsp;&nbsp;&nbsp;&nbsp; примерки/сдачи</label><input id="fDate" placeholder="Например: примерка 12.12 в 14:00 / сдача 16.12 к 18:00"></div>
+
+      <div class="field"><label>Примечание</label><textarea id="fNote" rows="2" placeholder="Особенности прикуса, фиксации, детали"></textarea></div>
+
+      <div class="field" style="margin-top:6px">
+        <label>Фотопротокол / Фотографии</label>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:5px" id="photoBtns">
+          <button type="button" class="btn-out" style="margin:0;padding:6px 4px;font-size:11px" data-ph="Telegram">Telegram</button>
+          <button type="button" class="btn-out" style="margin:0;padding:6px 4px;font-size:11px" data-ph="MAX">MAX</button>
+          <button type="button" class="btn-out" style="margin:0;padding:6px 4px;font-size:11px" data-ph="WhatsApp">WhatsApp</button>
+          <button type="button" class="btn-out" style="margin:0;padding:6px 4px;font-size:11px" data-ph="Почта">Почта</button>
+        </div>
+        <input id="fPhoto" placeholder="Куда отправили фото (или продиктуйте голосом)">
+      </div>
+
+      <div class="field" style="margin-top:8px">
+        <label>Доставка</label>
+        <div style="display:flex;gap:8px;margin-bottom:6px">
+          <button type="button" class="btn-out" id="delivCourierBtn" style="flex:1;margin:0">🚚 Нужен курьер</button>
+          <button type="button" class="btn-out" id="delivSelfBtn" style="flex:1;margin:0">🏥 Сами привезём</button>
+        </div>
+        <input id="fAddr" placeholder="Курьер: адрес и время" style="display:none">
+      </div>
+
+      <button type="button" class="btn-green" id="sendLabBtn" style="margin-top:10px">Отправить Аршаку в лабораторию ➔</button>
+      <div id="statusMsg" class="status"></div>
     </div>
   </div>
-  <div class="mic-dock">
-    <button type="button" class="mic-btn" id="micBtn"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button>
+
+  <div id="printArea" class="print-only"></div>
+
+  <div class="mic-dock no-print">
+    <button type="button" class="mic-btn" id="micBtn" aria-label="Микрофон">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+        <path d="M5 10a7 7 0 0 0 14 0"></path>
+        <line x1="12" y1="19" x2="12" y2="22"></line>
+        <line x1="8" y1="22" x2="16" y2="22"></line>
+      </svg>
+    </button>
     <div class="mic-status" id="micStatus">Нажмите на микрофон внизу и продиктуйте заказ</div>
   </div>
-<script>
-  const GAS_URL = 'https://' + 'script.google' + '.com/macros/s/AKfycbyeHWKmbbvUtTkhXHeXSmJn9Zby9qfhziAqXFg0K0ACnE6dpIRxnVzZdZjDg912HVsXrg/exec';
-  const $ = id => document.getElementById(id);
 
-  $('sendBtn').onclick = async () => {
-    const btn = $('sendBtn');
-    btn.disabled = true;
-    $('sendStatus').textContent = 'Отправляем на Dt.Arshak@yandex.ru...';
-    try {
-           const isSelf = $('btnSelf') && $('btnSelf').classList.contains('active');
-      const delVal = isSelf ? 'Сами привезём' : ($('pCour') && $('pCour').value.trim() ? 'Курьер: ' + $('pCour').value.trim() : 'Нужен курьер');
-            const q = new URLSearchParams({
-        action: 'sendEmail',
-        pin: sessionStorage.getItem('zakaz_pin') || '',
-        doc: $('pDoc') ? $('pDoc').value : '',
-        doctor: $('pDoc') ? $('pDoc').value : '',
-        id: $('pId') ? $('pId').value : '',
-        type: $('pType') ? $('pType').value : '',
-        mat: $('pMat') ? $('pMat').value : '',
-        material: $('pMat') ? $('pMat').value : '',
-        color: $('pCol') ? $('pCol').value : '',
-        implant: $('pImp') ? $('pImp').value : '',
-        delivery: delVal,
-        courier: delVal,
-        note: $('pNote') ? $('pNote').value : '',
-        photo: $('pPhoto') ? $('pPhoto').value : '',
-        raw: $('rawText') ? $('rawText').value : '',
-        rawText: $('rawText') ? $('rawText').value : ''
-      });
-      await fetch(GAS_URL + '?' + q.toString(), { mode: 'no-cors' });
-      $('sendStatus').textContent = '✓ Отправлено на Dt.Arshak@yandex.ru!';
-    } catch (e) {
-      $('sendStatus').textContent = 'Ошибка: ' + e.message;
-    } finally {
-      btn.disabled = false;
-    }
-  };
-  if (localStorage.getItem('zakaz_doc') && $('pDoc')) $('pDoc').value = localStorage.getItem('zakaz_doc');
-  if ($('pDoc')) $('pDoc').addEventListener('input', e => localStorage.setItem('zakaz_doc', e.target.value));
-
-  function localParse(raw) {
-    const txt = String(raw || '').trim();
-    if (!txt) return;
-    const low = txt.toLowerCase();
-    let noteRest = txt;
-    const rm = rx => { noteRest = noteRest.replace(rx, ' '); };
-    const cap = s => String(s || '').trim().replace(/\s+/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase());
-
-        const docBefore = txt.match(/^([^,.;\d]+?)\s+(?:врач|доктор|фреш)\b/i);
-    const docAfter = txt.match(/(?:врач|доктор|фреш|клиника)\s+([^,.;\d]+?)(?=\s+(?:пациент|ид|id|номер|карта|№|одна|один|одну|две|два|три|четыре|пять|шесть|корон|винир|мост|протез|вклад|абатмент|капа|шаблон|циркон|дисиликат|силикат|материал|цвет|курьер|адрес|$)|[,.;\d]|$)/i);
-    const docM = docBefore || docAfter;
-    if (docM && docM.at(1) && $('pDoc')) { $('pDoc').value = cap(docM.at(1)); localStorage.setItem('zakaz_doc', $('pDoc').value); rm(docM.at(0)); }
-    const idM = noteRest.match(/(?:пациент[а-я]*|ид|id|номер|карта|№)\s*(?:в|на)?\s*(\d{1,3}[:\-\s]?\d{2,4})/i) || noteRest.match(/\b(\d{3,6})\b/);
-        const famM = noteRest.match(/(?:пациент[а-я]*|фамили[яи]|для)\s*(?::|\s)\s*([а-яёa-z-]{2,})(?=\s+(?:одна|один|одну|две|два|три|четыре|пять|шесть|корон|винир|мост|протез|вклад|абатмент|капа|шаблон|циркон|дисиликат|акрил|пластмасс|титан|кхс|золот|керамик|цвет|достав|курьер|врач|доктор|фото|олон|фоллон|alone|полон|вс[её]|all|на\s+балк|балк|на\s+мульт|мульт|мю\b|муа\b|medentik|медентик|straumann|штрауман|страус|osstem|осстем|астем|nobel|нобел|astra|астр|neodent|неодент|dentium|дентиум|ankylos|анкилос|megagen|мегаджен|anyridge|эниридж|alpha|альфа|mis\b|мис\b)|[.,;!?\s]|$)/i);
-    const idParts = [];
-    if (famM && famM.at(1)) { idParts.push(cap(famM.at(1))); rm(famM.at(0)); }
-    if (idM && idM.at(1)) { idParts.push(idM.at(1).replace(/[:\-\s]/g, '')); rm(idM.at(0)); }
-    if (idParts.length && $('pId')) $('pId').value = idParts.join(' ');
-
-        const numW = {'одна':1,'один':1,'одну':1,'две':2,'два':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,'десять':10,'одиннадцать':11,'двенадцать':12,'тринадцать':13,'четырнадцать':14,'пятнадцать':15,'шестнадцать':16,'семнадцать':17,'восемнадцать':18,'девятнадцать':19,'двадцать':20,'двадцать одна':21,'двадцать два':22,'двадцать две':22,'двадцать три':23,'двадцать четыре':24,'двадцать пять':25,'двадцать шесть':26,'двадцать семь':27,'двадцать восемь':28};
-       const toN = s => s ? (numW[s.toLowerCase().trim()] || parseInt(s, 10) || 0) : 0;
-    const tRules = [
-      ['балочн[а-я]*\\s+конструкц[а-я]*|протез[а-я]*\\s+на\\s+балк[а-я]*|балк[а-я]*', n => n > 1 ? `${n} балочных конструкций` : 'Балочная конструкция'],
-      ['корон[очк]*[а-я]*\\s+на\\s+имплант|коронок\\s+на\\s+имплант|коронки\\s+на\\s+имплант|коронка\\s+на\\s+имплант|на\\s+имплант', n => n > 1 ? `${n} ${n < 5 ? 'коронки' : 'коронок'} на имплантатах` : (n === 1 ? '1 коронка на имплантате' : 'Коронка на имплантате')],
-      ['корон[очк]*[а-я]*\\s+на\\s+своих|коронок\\s+на\\s+своих|коронки\\s+на\\s+своих|коронка\\s+на\\s+своих|корон[очк]*[а-я]*\\s+на\\s+культ|коронок\\s+на\\s+культ|коронки\\s+на\\s+культ|коронка\\s+на\\s+культ|корон[очк]*[а-я]*\\s+на\\s+кольц|на\\s+культ|на\\s+кольц|на\\s+своих\\s+зуб', n => n > 1 ? `${n} ${n < 5 ? 'коронки' : 'коронок'} на культе` : (n === 1 ? '1 коронка на культе' : 'Коронка на культе')],
-           ['временн[а-я]*\\s+корон[очк]*|времян[очк]*', n => n > 1 ? `${n} временных коронок` : (n === 1 ? '1 временная коронка' : 'Временная коронка')],
-      ['прототип[а-я]*', n => n > 1 ? `${n} ${n < 5 ? 'прототипа' : 'прототипов'}` : (n === 1 ? '1 прототип' : 'Прототип')],
-      ['корон[очк]*[а-я]*', n => n > 1 ? `${n} ${n < 5 ? 'коронки' : 'коронок'}` : (n === 1 ? '1 коронка' : 'Коронка')],
-      ['мостовидн[а-я]*\\s+протез[а-я]*|мост[а-я]*', n => n > 1 ? `${n} мостовидных протеза` : 'Мостовидный протез'],
-      ['винир[а-я]*\\s+на\\s+рефрактор[а-я]*|на\\s+рефрактор[а-я]*', n => n > 1 ? `${n} ${n < 5 ? 'винира' : 'виниров'} на рефракторе` : (n === 1 ? '1 винир на рефракторе' : 'Винир на рефракторе')],
-      ['винир[а-я]*', n => n > 1 ? `${n} ${n < 5 ? 'винира' : 'виниров'}` : (n === 1 ? '1 винир' : 'Винир')],
-      ['вклад[а-я]*', n => n > 1 ? `${n} ${n < 5 ? 'вкладки' : 'вкладок'}` : (n === 1 ? '1 вкладка' : 'Вкладка')],
-      ['абатмент[а-я]*', n => n > 1 ? `${n} индивидуальных абатментов` : 'Индивидуальный абатмент'],
-      ['бюгел[а-я]*', () => 'Бюгельный протез'], ['протез[а-я]*', () => 'Съемный протез'], ['кап[а-я]*', () => 'Капа'], ['шаблон[а-я]*', () => 'Хирургический шаблон']
-    ];
-    let foundTypes = [];
-    for (const [pat, fmt] of tRules) {
-      const rx = new RegExp('(?:(\\d{1,2}|двадцать\\s+(?:одна|два|две|три|четыре|пять|шесть|семь|восемь)|одна|один|одну|две|два|три|четыре|пять|шесть|семь|восемь|девять|десять|одиннадцать|двенадцать|тринадцать|четырнадцать|пятнадцать|шестнадцать|семнадцать|восемнадцать|девятнадцать|двадцать)\\s+(?:[а-яё-]+\\s+){0,2})?(?:' + pat + ')', 'i');
-      low.replace(rx, (m, q) => { const n = toN(q); foundTypes.push(fmt(n)); rm(rx); return ''; });
-    }
-    const edM = low.match(/\b(\d{1,2}|двадцать\s+(?:одна|два|две|три|четыре|пять|шесть|семь|восемь)|одна|один|одну|две|два|три|четыре|пять|шесть|семь|восемь|девять|десять|одиннадцать|двенадцать|тринадцать|четырнадцать|пятнадцать|шестнадцать|семнадцать|восемнадцать|девятнадцать|двадцать)\s+(?:ед\.?|единиц[а-я]*)\b/i);
-    if (edM && edM.at(1)) { const n = toN(edM.at(1)); if (n > 0) { foundTypes.push(n + ' ед.'); rm(edM.at(0)); } }
-    let extras = [];
-              const allOn = low.match(/(?:вс[её]\s+на|all[\s-]*on[\s-]*|alone\s+(?:for|four|fuck|six)|олон\s*фоллон|фоллон|олонх[а-я]*|олонф[а-я]*|олон|полон\s*фу[а-я]*)\s*(\d{1,2}|четыр[а-я]*|шест[а-я]*|восьм[а-я]*|for|four|fuck|фон[а-я]*|six)?/i);
-    if (allOn) {
-      const full = allOn.at(0).toLowerCase();
-      const w = (allOn.at(1) || '').toLowerCase();
-      const n = toN(w) || (w.startsWith('четыр') || w === 'for' || w === 'four' || w === 'fuck' || w.startsWith('фон') || full.includes('фу') || full.includes('for') || full.includes('fuck') ? 4 : (w.startsWith('шест') || w === 'six' ? 6 : (w.startsWith('восьм') ? 8 : 0)));
-      if (n > 0) extras.push(`All-on-${n} (на ${n} опорах)`);
-      if (n === 0 && !foundTypes.some(t => t.includes('Балоч'))) foundTypes.push('All-on-4 / Балочная конструкция');
-      rm(allOn.at(0));
-    }
-        const opM = low.match(/(?:на\s+)?(\d{1,2}|одна|один|одну|одн[оой]|две|два|двух|три|тр[её]х|четыре|четыр[её]х|пять|пят[иь]|шесть|шест[иь]|семь|сем[иь]|восемь|восьм[иь])\s+опор[а-я]*/i);
-    const prM = low.match(/(\d{1,2}|одна|один|одну|две|два|три|четыре|пять|шесть|семь|восемь)\s+промежут[а-я]*(?:\s+част[а-я]*)?/i);
-    if (opM || prM) {
-      let sp = [];
-      if (opM && opM.at(1)) { const w = opM.at(1).toLowerCase(); const n = toN(w) || (w.startsWith('дв') ? 2 : (w.startsWith('тр') ? 3 : (w.startsWith('четыр') ? 4 : (w.startsWith('пят') ? 5 : (w.startsWith('шест') ? 6 : (w.startsWith('сем') ? 7 : (w.startsWith('восьм') ? 8 : 0))))))); if (n > 0) sp.push(`опор: ${n}`); rm(opM.at(0)); }
-      if (prM && prM.at(1)) { const n = toN(prM.at(1)); if (n > 0) sp.push(`промеж.: ${n}`); rm(prM.at(0)); }
-      if (sp.length) extras.push(sp.join(', '));
-    }
-           const rxOd = new RegExp('(?:^|\\s)(?:одиночк[а-я]*|одиночн[а-я]*|отдельн[а-я]*|раздельн[а-я]*|не\\s+соединят[а-я]*)(?=[\\s.,;!?]|$)', 'gi');
-    const rxMs = new RegExp('(?:^|\\s)(?:мостом|мост|спаят[а-я]*|соединит[а-я]*|соедин[её]нн[а-я]*|объединит[а-я]*)(?=[\\s.,;!?]|$)', 'gi');
-    if (rxOd.test(low)) { extras.push('одиночками'); rm(rxOd); }
-    else if (rxMs.test(low)) { extras.push('мостом'); rm(rxMs); }
-    if (foundTypes.length && $('pType')) {
-      const base = [...new Set(foundTypes)].join(', ');
-      $('pType').value = extras.length ? `${base} (${extras.join('; ')})` : base;
-    }
-            const mats = [['акрил[а-я]*','Акрил'],['3[\\s-]*[дd][\\s-]*печат|три\\s*дэ\\s*печат|фотополимер[а-я]*(?:\\s+печат[а-я]*)?|печат[а-я]*\\s+на\\s+(?:3[\\s-]*[дd]\\s*)?принтер','3D-печать (фотополимер)'],['пмма|pmma|фрезерованн[а-я]*\\s+пластмасс','PMMA (ПММА)'],['вар[её]н[а-я]*\\s+пластмасс|горяч[а-я]*\\s+полимеризац','Варёная пластмасса'],['пластмасс','Пластмасса'],['дисиликат\\s+лития|дисиликат|e[.\\s-]*max|емакс|имакс','Дисиликат лития (E.max)'],['полевошпатн[а-я]*|ваш\\s+платн[а-я]*|алюмосиликат[а-я]*|на\\s+рефрактор[а-я]*|рефрактор[а-я]*','Полевошпатная керамика (рефрактор)'],['металлокерамик|мк\\b','Металлокерамика'],['прессованн[а-я]*\\s+керамик|пресс\\s+керамик','Прессованная керамика'],['керамик','Керамика'],['диоксид\\s+циркония|циркон','Диоксид циркония'],['фрезерованн[а-я]*\\s+титан','Фрезерованный титан'],['титан','Титан'],['кобальт[\\s-]*хром|кхс','КХС'],['золот','Золото']];
-    let foundMats = [];
-    for (const [k, v] of mats) {
-      const mRx = new RegExp('(?:материал\\s+|из-за\\s+)?' + k + '[а-я]*', 'gi');
-      if (mRx.test(low)) { foundMats.push(v); rm(mRx); }
-    }
-    if (foundMats.length && $('pMat')) $('pMat').value = [...new Set(foundMats)].join(', ');
-               const impSys = [
-      ['medenti[ck][а-я]*|медентик[а-я]*|мидентик[а-я]*|медик[а-я]*|мидик[а-я]*|дентик[а-я]*|дэнтик[а-я]*', 'Medentika'],
-      ['straumann|штрауман[а-я]*|страуман[а-я]*|страус[а-я]*|штраус[а-я]*', 'Straumann'],
-      ['osstem|[ао]\\s*ст[еэ]м[а-я]*|[ао]\\s*steam|[ао]\\s*stem|\\bhtm\\b|осстем[а-я]*|астем[а-я]*|остем[а-я]*|асем[а-я]*|осем[а-я]*', 'Osstem'],
-      ['nobel[а-я]*|нобел[а-я]*|нобель[а-я]*', 'Nobel Biocare'],
-      ['astra[\\s-]*tech|астр[а-я]*', 'Astra Tech'],
-      ['neodent|неодент[а-я]*|неодэнт[а-я]*', 'Neodent'],
-      ['dentium|дентиум[а-я]*|дэнтиум[а-я]*', 'Dentium'],
-      ['ankylos|анкилос[а-я]*', 'Ankylos'],
-      ['megagen|мегаджен[а-я]*|мегаген[а-я]*', 'MegaGen'],
-      ['any[\\s-]*ridge|any[\\s-]*rich|enich|enige|эни[\\s-]*ридж[а-я]*|эни[\\s-]*рич[а-я]*|ани[\\s-]*ридж[а-я]*|ани[\\s-]*рич[а-я]*|инереч[а-я]*|нереч[а-я]*|(?:и\\s+)?не\\s+(?:rich|рич[а-я]*|ридж[а-я]*|реч[а-я]*)', 'AnyRidge'],
-      ['alpha[\\s-]*bio|альфа[\\s-]*био', 'Alpha-Bio'],
-      ['\\bmis\\b|\\bмис\\b', 'MIS'],
-      ['impro|импро', 'Impro'],
-      ['xive|ксайв', 'Xive']
-    ];
-    let foundImp = [];
-    for (const [pat, name] of impSys) {
-      const rx = new RegExp('(?:на\\s+|систем[а-я]*\\s+имплантат[а-я]*\\s+|имплантационн[а-я]*\\s+систем[а-я]*\\s+|систем[а-я]*\\s+|имплантат[а-я]*\\s+)?(?:' + pat + ')(?:\\s+имплантационн[а-я]*\\s+систем[а-я]*|\\s+систем[а-я]*\\s+имплантат[а-я]*|\\s+систем[а-я]*|\\s+имплантат[а-я]*)?', 'gi');
-      if (rx.test(low)) { foundImp.push(name); rm(rx); }
-    }
-    const muRx = new RegExp('(?:на\\s+)?(?:мультиюнит[а-я]*|мульти[\\s-]*(?:юнит[а-я]*|unit[а-я]*)|(?:юнит[а-я]*|unit[а-я]*)|мульт[а-я]*|мультях[а-я]*|мю|муа)(?=[\\s.,;!?]|$)', 'gi');
-    const hasMu = muRx.test(low);
-    if (hasMu) rm(muRx);
-    if ((foundImp.length || hasMu) && $('pImp')) {
-      const sysStr = [...new Set(foundImp)].join(', ');
-      $('pImp').value = sysStr ? (hasMu ? `${sysStr} (Multi-unit)` : sysStr) : 'Multi-unit';
-    }
-    const numC = {'один':'1','два':'2','три':'3','четыре':'4'};
-    const blM = low.match(/(?:цвет[а-я]*|оттенок[а-я]*)?\s*(?:б?лич|bleach|bl)\s*(1|2|3|4|один|два|три|четыре)/);
-    const caM = low.match(/(?:цвета|оттенка)\s*([1-4]|один|два|три|четыре)(?:[\.,]5|\s+с\s+половиной)?(?=\s|$|[.,])/);
-    if (blM && blM.at(1) && $('pCol')) { $('pCol').value = 'BL' + (numC[blM.at(1)] || blM.at(1)); rm(blM.at(0)); }
-    else if (caM && caM.at(1) && $('pCol')) {
-      const dig = numC[caM.at(1)] || caM.at(1);
-      const half = caM.at(0).match(/([\.,]5|\s+с\s+половиной)/) ? '.5' : '';
-      $('pCol').value = 'A' + dig + half;
-      rm(caM.at(0));
-    }
-    else {
-      const cM = txt.match(/(?:цвет[а-я]*|оттенок[а-я]*)?\s*(?:^|\s)([аaбbсcдd]\s*(?:[1-4]|один|два|три|четыре)(?:[\.,]5|\s+с\s+половиной)?|ом\s*[1-3])(?=\s|$|[.,])/i);
-      if (cM && cM.at(1) && $('pCol')) { let v = cM.at(1).toUpperCase().replace(/\s+с\s+половиной/i, '.5').replace(',', '.').replace(/ОДИН|ДВА|ТРИ|ЧЕТЫРЕ/gi, m => numC[m.toLowerCase()]).replace(/\s+/g,''); $('pCol').value = v.replace('А','A').replace('Б','B').replace('С','C').replace('Д','D'); rm(cM.at(0)); }
-    }
-    if (low.includes('не нужен') || low.includes('сами') || low.includes('привезем') || low.includes('привезём')) {
-      if ($('btnSelf')) $('btnSelf').click();
-      rm(/курьер\s+не\s+нужен|сами\s+привез[а-яё]*/gi);
-    } else if (/курьер|забрать|адрес|улиц|клиник|готов[ао]\s+(?:к|в|после|до|с)|работ[ау]\s+(?:можно|будет)/i.test(low)) {
-      if ($('btnCourier')) $('btnCourier').click();
-      const cParts = [];
-      const rxLoc = /(?:(?:нужен\s+курьер|курьер\s+нужен|курьер|говорю)\s+)*(?:работ[ау]\s+можно\s+забрать|можно\s+забрать\s+работ[ау]|забрать\s+работ[ау]\s+можно(?:\s+будет)?|на\s+адрес|по\s+адресу|адрес|из\s+клиники|с\s+улицы|улица|ул\.?|забрать\s+(?:из|с|от|по|на)|нужен\s+курьер|курьер\s+нужен|курьер)\s*[:\-]?\s*([^,.\n]+?)(?=\s+(?:адрес|на\s+адрес|говорю|нужен\s+курьер|курьер|работ[ау]|нужно|надо|обратить|внимание|диск\s*колорит|дисколорит|особенн|пожелан|винтов|цемент|фиксац|срок|сдать|примечан|$)|[,.!\n]|$)/gi;
-      const rxTime = /(?:работ[ау]\s+)?(?:будет\s+)?готов[ао]\s+(?:будет\s+)?((?:к|в|после|до|с)\s+[^,.\n]+?)(?=\s+(?:работ[ау]|можно|забрать|курьер|адрес|нужно|надо|обратить|внимание|дисколорит|особенн|пожелан|винтов|цемент|фиксац|примечан|$)|[,.!\n]|$)/gi;
-      const mLoc = [...noteRest.matchAll(rxLoc)]; mLoc.forEach(m => rm(m.at(0)));
-      if (mLoc.length && mLoc.at(-1).at(1).trim().length > 2) cParts.push(mLoc.at(-1).at(1).trim());
-      const mTime = [...noteRest.matchAll(rxTime)]; mTime.forEach(m => rm(m.at(0)));
-      if (mTime.length && mTime.at(-1).at(1).trim().length > 2) cParts.push('готово ' + mTime.at(-1).at(1).trim());
-      if (cParts.length && $('pCour')) $('pCour').value = [...new Set(cParts)].join(', ');
-    }
-    const phM = noteRest.match(/(?:(?:фото\s*протокол[а-я]*|фотографи[а-я]*|фотк[а-я]*|фото[а-я]*|сним[а-я]*|файл[а-я]*|отправил[а-я]*|скинул[а-я]*|выслал[а-я]*|переслал[а-я]*|загрузил[а-я]*|в|на)\s+){0,4}(телеграм[а-я]*|телег[а-я]*|telegram|тг|макс[а-я]*|max|ватсап[а-я]*|вотсап[а-я]*|whatsapp)(?:\s+(?:отправил[а-я]*|скинул[а-я]*|выслал[а-я]*|переслал[а-я]*|загрузил[а-я]*|фото\s*протокол[а-я]*|фотографи[а-я]*|фотк[а-я]*|фото[а-я]*|сним[а-я]*|файл[а-я]*)){0,3}/i);
-    if (phM && phM.at(1) && $('pPhoto')) {
-      const m = phM.at(1).toLowerCase();
-      $('pPhoto').value = 'Отправил в ' + (m.startsWith('тел') || m.startsWith('tel') || m === 'тг' ? 'Telegram' : (m.startsWith('мак') || m.startsWith('max') ? 'MAX' : 'WhatsApp'));
-      rm(phM.at(0));
-    }
-    const cleanNote = noteRest.replace(/^[\s,.;:\-]+|[\s,.;:\-]+$/g, '').replace(/\s+/g, ' ').trim();
-    if ($('pNote')) $('pNote').value = cleanNote.length > 2 ? cleanNote.charAt(0).toUpperCase() + cleanNote.slice(1) : '';
-  }
-  if ($('aiParseBtn')) $('aiParseBtn').onclick = () => { localParse($('rawText').value); if ($('micStatus')) $('micStatus').textContent = 'Поля заполнены!'; };
-  if ($('btnCourier')) $('btnCourier').onclick = () => { $('btnCourier').classList.add('active'); $('btnSelf').classList.remove('active'); if ($('courierBox')) $('courierBox').style.display = 'block'; };
-  if ($('btnSelf')) $('btnSelf').onclick = () => { $('btnSelf').classList.add('active'); $('btnCourier').classList.remove('active'); if ($('courierBox')) $('courierBox').style.display = 'none'; if ($('pCour')) $('pCour').value = ''; };
-  if ($('clearBtn')) $('clearBtn').onclick = () => { ['rawText','pDoc','pId','pType','pMat','pCol','pImp','pCour','pNote','pPhoto'].forEach(id => { if ($(id)) $(id).value = ''; }); localStorage.removeItem('zakaz_doc'); if ($('btnSelf')) $('btnSelf').click(); if ($('sendStatus')) $('sendStatus').textContent = ''; };
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec = null, listening = false;
-  if (SR) {
-    rec = new SR(); rec.lang = 'ru-RU'; rec.continuous = true; rec.interimResults = true;
-    rec.onresult = e => {
-      let f = '';
-      for (let i = 0; i < e.results.length; i++) {
-        const it = e.results.item ? e.results.item(i) : e.results.at(i);
-        const al = it.item ? it.item(0) : it.at(0);
-        if (al && al.transcript) f += al.transcript;
-      }
-      if ($('rawText')) $('rawText').value = f;
-      localParse(f);
-    };
-    rec.onend = () => { listening = false; if ($('micBtn')) $('micBtn').className = 'mic-btn'; localParse($('rawText').value); if ($('micStatus')) $('micStatus').textContent = 'Готово! Проверьте поля ниже'; };
-  }
-  if ($('micBtn')) $('micBtn').onclick = () => {
-    if (!rec) return;
-    if (!listening) { rec.start(); listening = true; $('micBtn').className = 'mic-btn rec'; if ($('micStatus')) $('micStatus').textContent = 'Говорите... Нажмите ещё раз, чтобы закончить'; }
-    else { rec.stop(); }
-   };
-   (function() {
-    localStorage.removeItem('zakaz_pin');
-    const OK_PIN = '2012';
-    const unlock = () => { if ($('pinLock')) $('pinLock').style.display = 'none'; };
-    const check = () => {
-      const v = ($('pinInput') ? $('pinInput').value : '').trim();
-      if (v === OK_PIN) { sessionStorage.setItem('zakaz_pin', v); unlock(); }
-      else if ($('pinErr')) $('pinErr').textContent = 'Неверный код доступа';
-    };
-    if ($('pinBtn')) $('pinBtn').onclick = check;
-    if ($('pinInput')) $('pinInput').onkeydown = e => { if (e.key === 'Enter') check(); };
-    document.onkeydown = e => { if (e.key === 'F12' || (e.ctrlKey && ['u','U','s','S','г','Г','ы','Ы'].includes(e.key))) return false; };
-  })();
-</script>
+  <script src="pin.js"></script>
+  <script src="naryad_voice.js?v=12"></script>
+  <script src="naryad_send.js?v=12"></script>
 </body>
 </html>
