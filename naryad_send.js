@@ -126,3 +126,33 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('load', () => { if ($('fDoc')) $('fDoc').value = ''; });
+let lastAliceStamp = localStorage.getItem('last_alice_stamp') || '';
+
+async function checkAliceOrders() {
+  if (!sessionStorage.getItem('lab_ok')) return;
+  try {
+    const res = await fetch(`${GAS_URL}?action=getOrders&pin=${encodeURIComponent(LAB_PIN)}`);
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.orders) || !data.orders.length) return;
+
+    const latest = data.orders.find(o => o.id === 'Голос Алисы' && o.raw);
+    if (!latest) return;
+
+    const stamp = `${latest.date}_${latest.raw}`;
+    if (!lastAliceStamp) {
+      lastAliceStamp = stamp;
+      localStorage.setItem('last_alice_stamp', stamp);
+      return;
+    }
+
+    if (stamp !== lastAliceStamp) {
+      lastAliceStamp = stamp;
+      localStorage.setItem('last_alice_stamp', stamp);
+      if ($('rawText')) $('rawText').value = latest.raw;
+      if (typeof parseNaryadText === 'function') parseNaryadText(latest.raw);
+      if ($('micStatus')) $('micStatus').textContent = '🎙 Принят заказ от Яндекс Алисы!';
+    }
+  } catch (e) {}
+}
+
+setInterval(checkAliceOrders, 5000);
